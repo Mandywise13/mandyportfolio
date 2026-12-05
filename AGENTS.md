@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site copy (profile, services, skills, projects, education, contact) lives in `src/content/site.ts`; components only render it. Why: content can grow without touching layout code.
+- A project's case study page is generated from its entry in `projects` at `/projects/$slug`; optional fields (business problem, solution, outcomes, project URL) render only when set. Why: no invented content.
+- The home page is one route with section anchors; cross-links use `<Link to="/" hash="...">`, and `?service=` pre-selects the contact form's service. Why: single-page portfolio with shareable CTAs.
+- Contact form: validated by `src/lib/contact.schema.ts` on both sides, stored by `submitContact` in the `contact_submissions` table via the server-side admin client; the table has no browser access. Why: visitors must never read submissions.
+- Colours come from tokens in `src/styles.css` (`navy`, `cyan`, `surface`, `on-navy`…); no raw colour utilities in components.
