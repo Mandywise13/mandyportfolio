@@ -99,11 +99,11 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm lg:col-span-4">
-          <span className="float-soft absolute -left-4 top-1/3 z-10 -rotate-12 rounded-full bg-on-navy px-5 py-2.5 text-sm font-medium text-navy shadow-card sm:-left-10">
+          <span className="float-soft absolute -left-4 top-[64%] z-10 -rotate-12 rounded-full bg-on-navy px-5 py-2.5 text-sm font-medium text-navy shadow-card sm:-left-10">
             AI Agents
           </span>
           <span
-            className="float-soft absolute -right-2 top-16 z-10 rotate-12 rounded-full bg-on-navy px-5 py-2.5 text-sm font-medium text-navy shadow-card sm:-right-8"
+            className="float-soft absolute -right-2 top-[47%] z-10 rotate-12 rounded-full bg-on-navy px-5 py-2.5 text-sm font-medium text-navy shadow-card sm:-right-8"
             style={{ animationDelay: "1.5s" }}
           >
             Workflow Automation

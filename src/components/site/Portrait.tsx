@@ -10,8 +10,8 @@ export function Portrait({ className, priority }: { className?: string; priority
       <img
         src={profile.image}
         alt={`Portrait of ${profile.name}, ${profile.titles[0] ?? ""}`}
-        width={800}
-        height={1000}
+        width={640}
+        height={640}
         {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
         className={cn("size-full object-cover object-top", className)}
       />
