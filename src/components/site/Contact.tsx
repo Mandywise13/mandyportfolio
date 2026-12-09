@@ -6,7 +6,8 @@ import { useState, type FormEvent } from "react";
 
 import { contact, contactCtas, serviceOptions } from "@/content/site";
 import { submitContact } from "@/lib/contact.functions";
-import { contactSchema } from "@/lib/contact.schema";
+import { contactSchema, type ContactInput } from "@/lib/contact.schema";
+import { deliverContact, sendContactEmail } from "@/lib/emailjs";
 
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./BrandIcons";
 import { Container, Reveal, SectionLabel } from "./ui";
@@ -47,7 +48,14 @@ function Field({
 
 function ContactForm({ service }: { service: string | undefined }) {
   const send = useServerFn(submitContact);
-  const mutation = useMutation({ mutationFn: send });
+  const mutation = useMutation({
+    mutationFn: (input: ContactInput) =>
+      deliverContact(
+        () => send({ data: input }),
+        // Bots fill the hidden field; they get no email, like they get no saved message.
+        () => (input.website === "" ? sendContactEmail(input) : Promise.resolve()),
+      ),
+  });
   const [errors, setErrors] = useState<Errors>({});
   const preselected = service && serviceOptions.includes(service) ? service : "";
 
@@ -78,7 +86,7 @@ function ContactForm({ service }: { service: string | undefined }) {
       return;
     }
     setErrors({});
-    mutation.mutate({ data: parsed.data });
+    mutation.mutate(parsed.data);
   }
 
   if (mutation.isSuccess) {
