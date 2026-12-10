@@ -1,7 +1,8 @@
 // All website copy lives here. Add a project, service, skill or certification by
 // appending to the matching list; the pages pick it up automatically.
 
-import portraitAsset from "@/assets/mandela-portrait.jpg.asset.json";
+// Bundled with the site so it loads on any host (Lovable-hosted asset URLs only resolve on Lovable).
+import portraitUrl from "@/assets/mandela-portrait.jpg";
 
 export interface Profile {
   name: string;
@@ -22,7 +23,7 @@ export const profile: Profile = {
   title: "AI & Automation Specialist | Senior Data Analyst",
   titles: ["AI & Automation Specialist", "Senior Data Analyst", "Data Analytics Instructor"],
   location: "Port Harcourt, Nigeria",
-  image: portraitAsset.url,
+  image: portraitUrl,
   bio: [
     "I'm an AI & Automation Specialist focused on helping businesses work smarter, reduce repetitive tasks, and improve productivity through intelligent automation.",
     "I design and build no-code and low-code AI solutions that connect business processes, applications, data, and AI tools into seamless automated workflows. From AI agents and workflow automation to business process optimization, I turn complex manual operations into efficient, scalable systems.",
