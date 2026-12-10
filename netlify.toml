@@ -1,0 +1,5 @@
+# On Netlify, the TanStack Start build (via Nitro's Netlify preset) writes the
+# static client files to `dist/` and the SSR server to `.netlify/functions-internal/`.
+[build]
+  command = "bun run build"
+  publish = "dist"
