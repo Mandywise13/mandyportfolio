@@ -1,13 +1,14 @@
 // All website copy lives here. Add a project, service, skill or certification by
 // appending to the matching list; the pages pick it up automatically.
 
-// Bundled with the site so it loads on any host (Lovable-hosted asset URLs only resolve on Lovable).
+// Images are bundled with the site so they load on any host (Lovable-hosted asset URLs only
+// resolve on Lovable).
 import portraitUrl from "@/assets/mandela-portrait.jpg";
 
-import linkedinJobs from "@/assets/linkedin-job-workflow.jpg.asset.json";
-import telegramCalendar from "@/assets/telegram-calendar-workflow.jpg.asset.json";
-import whatsappSupport from "@/assets/whatsapp-support-workflow.png.asset.json";
-import customerFeedback from "@/assets/customer-feedback-workflow.jpg.asset.json";
+import linkedinJobsUrl from "@/assets/linkedin-job-workflow.jpg";
+import telegramCalendarUrl from "@/assets/telegram-calendar-workflow.jpg";
+import whatsappSupportUrl from "@/assets/whatsapp-support-workflow.png";
+import customerFeedbackUrl from "@/assets/customer-feedback-workflow.jpg";
 
 export interface Profile {
   name: string;
@@ -416,7 +417,7 @@ export const projects: Project[] = [
       "Telegram Response",
     ],
     technologies: ["n8n", "Telegram", "OpenAI", "Google Calendar", "Simple Memory"],
-    image: { url: telegramCalendar.url, alt: "Telegram AI Calendar Assistant workflow screenshot" },
+    image: { url: telegramCalendarUrl, alt: "Telegram AI Calendar Assistant workflow screenshot" },
   },
   {
     slug: "linkedin-job-scraper-resume-generator",
@@ -496,7 +497,7 @@ export const projects: Project[] = [
     ],
     technologies: ["n8n", "Google Sheets", "Apify", "OpenAI", "Google Docs", "Gmail"],
     image: {
-      url: linkedinJobs.url,
+      url: linkedinJobsUrl,
       alt: "AI-Powered LinkedIn Job Scraper and Resume Generator workflow screenshot",
     },
   },
@@ -539,7 +540,7 @@ export const projects: Project[] = [
     diagram: ["WhatsApp Message", "Conditional Check", "AI Agent + OpenAI", "WhatsApp Reply"],
     technologies: ["n8n", "WhatsApp", "OpenAI", "n8n AI Agent"],
     image: {
-      url: whatsappSupport.url,
+      url: whatsappSupportUrl,
       alt: "WhatsApp AI Customer Support Agent workflow screenshot",
     },
   },
@@ -575,7 +576,7 @@ export const projects: Project[] = [
     diagram: ["Google Forms", "Formatter by Zapier", "AI by Zapier", "Gmail Notification"],
     technologies: ["Zapier", "Google Forms", "Formatter by Zapier", "AI by Zapier", "Gmail"],
     image: {
-      url: customerFeedback.url,
+      url: customerFeedbackUrl,
       alt: "AI-Powered Customer Feedback Analysis and Email Notification workflow screenshot",
     },
   },
