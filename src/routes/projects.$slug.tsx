@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -100,6 +100,27 @@ function CaseStudy() {
             </p>
           </Container>
         </section>
+
+        {project.image && (
+          <section className="bg-surface py-12 lg:py-16">
+            <Container>
+              <img
+                src={project.image.url}
+                alt={project.image.alt}
+                className="mx-auto max-h-[42rem] w-full object-contain"
+              />
+              <a
+                href={project.image.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-strong hover:text-primary"
+              >
+                View full-size workflow
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </Container>
+          </section>
+        )}
 
         {(project.businessProblem || project.solution || project.keyOutcomes) && (
           <section className="py-16">

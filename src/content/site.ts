@@ -4,6 +4,11 @@
 // Bundled with the site so it loads on any host (Lovable-hosted asset URLs only resolve on Lovable).
 import portraitUrl from "@/assets/mandela-portrait.jpg";
 
+import linkedinJobs from "@/assets/linkedin-job-workflow.jpg.asset.json";
+import telegramCalendar from "@/assets/telegram-calendar-workflow.jpg.asset.json";
+import whatsappSupport from "@/assets/whatsapp-support-workflow.png.asset.json";
+import customerFeedback from "@/assets/customer-feedback-workflow.jpg.asset.json";
+
 export interface Profile {
   name: string;
   shortName: string;
@@ -243,6 +248,7 @@ export interface Project {
   category: string;
   description: string;
   featured?: boolean;
+  image?: { url: string; alt: string };
   /** Optional fields: shown on the card and case study only when filled in. */
   businessProblem?: string;
   solution?: string;
@@ -326,6 +332,252 @@ export const projects: Project[] = [
       "API Integration",
     ],
     note: "The system operates as a supplementary notification layer and does not replace official emergency services.",
+  },
+  {
+    slug: "telegram-ai-calendar-assistant",
+    title: "Telegram AI Calendar Assistant",
+    subtitle: "Telegram text and voice scheduling assistant",
+    category: "AI Agents & Intelligent Solutions",
+    description:
+      "An n8n AI assistant that accepts Telegram text messages and voice notes, maintains conversation context, and uses Google Calendar tools to create, retrieve, update and delete events. It sends the assistant’s response back through Telegram.",
+    workflow: [
+      {
+        step: 1,
+        title: "Telegram Trigger",
+        description: "Start when a new Telegram message arrives.",
+      },
+      {
+        step: 2,
+        title: "Switch",
+        description: "Route voice notes to the audio path and text messages to the text path.",
+      },
+      {
+        step: 3,
+        title: "Get a File",
+        description: "Download the Telegram voice note using its file ID.",
+      },
+      {
+        step: 4,
+        title: "Transcribe a Recording",
+        description: "Convert the downloaded audio to text using OpenAI.",
+      },
+      {
+        step: 5,
+        title: "Edit Fields",
+        description: "Prepare the incoming text message for the AI agent.",
+      },
+      {
+        step: 6,
+        title: "AI Agent",
+        description:
+          "Process prepared text or transcribed audio with OpenAI, conversation memory and Google Calendar tools.",
+      },
+      {
+        step: 7,
+        title: "OpenAI Chat Model",
+        description: "Supply the language model used by the AI agent.",
+      },
+      {
+        step: 8,
+        title: "Simple Memory",
+        description: "Maintain conversation context for the assistant.",
+      },
+      {
+        step: 9,
+        title: "Create an Event",
+        description: "Create a Google Calendar event from the instruction.",
+      },
+      {
+        step: 10,
+        title: "Get Many Events",
+        description: "Retrieve Google Calendar events for scheduling information.",
+      },
+      {
+        step: 11,
+        title: "Update an Event",
+        description: "Update an existing Google Calendar event.",
+      },
+      {
+        step: 12,
+        title: "Delete an Event",
+        description: "Delete a Google Calendar event.",
+      },
+      {
+        step: 13,
+        title: "Send a Text Message",
+        description: "Send the assistant’s response to the user through Telegram.",
+      },
+    ],
+    diagram: [
+      "Telegram",
+      "Text / Voice Note",
+      "AI Agent + Memory",
+      "Google Calendar",
+      "Telegram Response",
+    ],
+    technologies: ["n8n", "Telegram", "OpenAI", "Google Calendar", "Simple Memory"],
+    image: { url: telegramCalendar.url, alt: "Telegram AI Calendar Assistant workflow screenshot" },
+  },
+  {
+    slug: "linkedin-job-scraper-resume-generator",
+    title: "AI-Powered LinkedIn Job Scraper and Resume Generator",
+    subtitle: "Job discovery, tailored resumes and email notifications",
+    category: "AI & Workflow Automation",
+    description:
+      "A manually triggered n8n workflow that reads job-search parameters from Google Sheets, collects LinkedIn listings through Apify, and generates tailored resume content with OpenAI. It creates Google Docs resumes, emails notifications through Gmail, and saves document URLs to Google Sheets.",
+    workflow: [
+      {
+        step: 1,
+        title: "Get Job Title",
+        description: "Read job-search parameters from Google Sheets.",
+      },
+      {
+        step: 2,
+        title: "LinkedIn Jobs Scraper",
+        description: "Run the Apify actor using the job-search parameters.",
+      },
+      {
+        step: 3,
+        title: "Get LinkedIn Jobs",
+        description: "Retrieve job records from the scraper’s Apify dataset.",
+      },
+      {
+        step: 4,
+        title: "LinkedIn Jobs",
+        description: "Append the collected job listings to Google Sheets.",
+      },
+      {
+        step: 5,
+        title: "Limit",
+        description: "Limit the number of jobs passed to resume generation.",
+      },
+      {
+        step: 6,
+        title: "Resume Generator",
+        description: "Generate tailored resume content for the selected jobs using OpenAI.",
+      },
+      {
+        step: 7,
+        title: "Wait",
+        description: "Pause before continuing to document creation.",
+      },
+      {
+        step: 8,
+        title: "Create a Document",
+        description: "Create a new Google Docs resume document.",
+      },
+      {
+        step: 9,
+        title: "Update a Document",
+        description: "Insert the AI-generated resume content into the document.",
+      },
+      {
+        step: 10,
+        title: "Send Resume Notification",
+        description: "Send a Gmail notification containing the resume document URL.",
+      },
+      {
+        step: 11,
+        title: "Resume Document URL",
+        description: "Save the resume document URL to Google Sheets.",
+      },
+      {
+        step: 12,
+        title: "No Operation",
+        description: "End the workflow without performing another action.",
+      },
+    ],
+    diagram: [
+      "Google Sheets",
+      "Apify LinkedIn Scraper",
+      "OpenAI Resume Generator",
+      "Google Docs",
+      "Gmail + URL Tracking",
+    ],
+    technologies: ["n8n", "Google Sheets", "Apify", "OpenAI", "Google Docs", "Gmail"],
+    image: {
+      url: linkedinJobs.url,
+      alt: "AI-Powered LinkedIn Job Scraper and Resume Generator workflow screenshot",
+    },
+  },
+  {
+    slug: "whatsapp-ai-customer-support-agent",
+    title: "WhatsApp AI Customer Support Agent",
+    subtitle: "AI-generated replies to incoming customer messages",
+    category: "AI Agents & Intelligent Solutions",
+    description:
+      "An n8n workflow that receives incoming WhatsApp messages, checks a condition, and routes matching messages to an AI agent powered by an OpenAI chat model. The generated reply is sent back to the original sender on WhatsApp.",
+    workflow: [
+      {
+        step: 1,
+        title: "WhatsApp Trigger",
+        description: "Start when an incoming WhatsApp message is received.",
+      },
+      {
+        step: 2,
+        title: "If",
+        description:
+          "Evaluate the incoming message. Only the true branch continues to the AI agent; the false branch is unused.",
+      },
+      {
+        step: 3,
+        title: "AI Agent",
+        description:
+          "Process the customer message with the connected OpenAI chat model and generate a reply.",
+      },
+      {
+        step: 4,
+        title: "OpenAI Chat Model",
+        description: "Supply the language model used by the AI agent.",
+      },
+      {
+        step: 5,
+        title: "Send Message",
+        description: "Send the AI-generated reply to the original sender on WhatsApp.",
+      },
+    ],
+    diagram: ["WhatsApp Message", "Conditional Check", "AI Agent + OpenAI", "WhatsApp Reply"],
+    technologies: ["n8n", "WhatsApp", "OpenAI", "n8n AI Agent"],
+    image: {
+      url: whatsappSupport.url,
+      alt: "WhatsApp AI Customer Support Agent workflow screenshot",
+    },
+  },
+  {
+    slug: "customer-feedback-analysis-email-notification",
+    title: "AI-Powered Customer Feedback Analysis and Email Notification",
+    subtitle: "Customer feedback processing with Zapier AI",
+    category: "AI & Workflow Automation",
+    description:
+      "A Zapier automation triggered by a new Google Forms response. It formats customer feedback, processes it with AI by Zapier, and sends the AI-generated feedback response to a configured email address through Gmail.",
+    workflow: [
+      {
+        step: 1,
+        title: "New Form Response",
+        description: "Start when a customer submits a new Google Forms response.",
+      },
+      {
+        step: 2,
+        title: "Formatter by Zapier",
+        description: "Format the customer feedback text for AI processing.",
+      },
+      {
+        step: 3,
+        title: "AI by Zapier",
+        description: "Process the formatted feedback and generate a feedback response.",
+      },
+      {
+        step: 4,
+        title: "Send Email",
+        description: "Send the AI-generated results to the configured email address through Gmail.",
+      },
+    ],
+    diagram: ["Google Forms", "Formatter by Zapier", "AI by Zapier", "Gmail Notification"],
+    technologies: ["Zapier", "Google Forms", "Formatter by Zapier", "AI by Zapier", "Gmail"],
+    image: {
+      url: customerFeedback.url,
+      alt: "AI-Powered Customer Feedback Analysis and Email Notification workflow screenshot",
+    },
   },
 ];
 

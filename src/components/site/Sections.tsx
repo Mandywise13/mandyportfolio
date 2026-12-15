@@ -234,6 +234,21 @@ function ProjectCard({ project }: { project: Project }) {
         (wide ? "grid lg:col-span-2 lg:grid-cols-2" : "flex flex-col")
       }
     >
+      {project.image && (
+        <Link
+          to="/projects/$slug"
+          params={{ slug: project.slug }}
+          className="flex h-64 items-center justify-center border-b border-on-navy/10 bg-surface p-4 sm:h-72"
+          aria-label={`View ${project.title} case study`}
+        >
+          <img
+            src={project.image.url}
+            alt={project.image.alt}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </Link>
+      )}
       <div className="flex flex-col gap-5 p-7 sm:p-10">
         <div className="flex flex-wrap items-center gap-2">
           {wide && (
